@@ -14,6 +14,8 @@ build/
 .vercel/
 .turbo/
 
+.gitignore
+docker-compose.yml
 # ── Environment variables (NEVER commit these) ────────────
 .env
 .env.*
