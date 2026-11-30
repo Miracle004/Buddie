@@ -9,6 +9,11 @@ import type { NextAuthConfig } from "next-auth";
  * middleware can inspect session tokens without importing database drivers.
  */
 export const authConfig: NextAuthConfig = {
+  // WHY trustHost: true
+  // Appwrite (and any reverse proxy / container hosting) sits behind an HTTPS router.
+  // In production, NextAuth rejects requests with "UntrustedHost" unless trustHost
+  // is enabled or AUTH_TRUST_HOST=true is set in environment variables.
+  trustHost: true,
   pages: {
     signIn: "/login",
     error: "/login",
