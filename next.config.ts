@@ -6,19 +6,16 @@ const nextConfig: NextConfig = {
   // stage copies — resulting in a ~5x smaller Docker image.
   output: "standalone",
 
-  // WHY: Strict mode helps catch potential React issues during development.
+  // WHY: Strict mode catches potential React issues during development.
   // It runs effects twice in dev to surface side effect bugs.
   reactStrictMode: true,
 
-  // Image domains for next/image optimization
-  // Add external image domains here if needed in future
+  // Image optimization settings
   images: {
     formats: ["image/avif", "image/webp"],
-    // WHY avif + webp: Modern formats that are 40-50% smaller than JPEG/PNG
-    // with the same visual quality
+    // WHY avif + webp: 40–50% smaller than JPEG/PNG at equal visual quality.
   },
 
-  // WHY: Enable experimental server actions (required for Next.js 15)
   experimental: {
     serverActions: {
       allowedOrigins: ["localhost:3000"],
